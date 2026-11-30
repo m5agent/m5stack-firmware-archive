@@ -6193,6 +6193,39 @@
     },
     {
       "device_id": "papermono",
+      "case": "imu",
+      "source": "arduino-docs",
+      "docs_url": "https://docs.m5stack.com/en/arduino/papermono/imu",
+      "docs_revision": "7219cc9286c39b463da84053deee40bc234625db",
+      "docs_location": {
+        "path_at_revision": "static/en/arduino/papermono/imu.md",
+        "section": "Build Requirements",
+        "code_first_line": 14
+      },
+      "sketch_sha256": "906baa7cb18fc9451451aca6295f508fc168c12f4d6232fa5fcd75f6e914aa6f",
+      "manifest": "devices/papermono/arduino-docs/imu/firmware.json",
+      "lane": "native esp32sim",
+      "firmware_sha256": "1e24e9e8f8b2377b27bb959e69b6c5b67ba091c231b4b91033280eff8965a7dc",
+      "original_build": {
+        "firmware_sha256": "e739badce88a8a18fe791f51d34597494e5673a5985cb94a765fe8b4afc9ffed",
+        "verdict": "PASS",
+        "evidence": "https://github.com/m5agent/agent-work-logs/tree/6806ff46edbe0a5d3c7a28059ca1e6b0adbd6d2e/records/esp32sim/2026-11-27-lx6b-integration"
+      },
+      "verdict": "PASS",
+      "esp32sim": {
+        "source_commit": "c725503807a458cb817bfe980c787e9f6b15fa3d",
+        "runtime_sha256": "4cb97951e579ae814fc5b9d1ffa967c778952f0801e4aec7789204860e67a3d7",
+        "boards": [
+          "m5stack-papermono"
+        ],
+        "run_commands": [
+          "python3 $SIM_SRC/tools/run-paper-docs.py papermono $SIM $FIRMWARE_DIR/papermono $OUT --rom-dir $ROM_DIR --source c725503807a458cb817bfe980c787e9f6b15fa3d --case imu --jobs 1"
+        ],
+        "rom_sha256": "c0ce0f338d1de1bdc6efbef1591779a2a42c1ab7d759d3c6ae8ae63a7dd34cfd"
+      }
+    },
+    {
+      "device_id": "papermono",
       "case": "m5pm1_m5ioe1-1",
       "source": "arduino-docs",
       "docs_url": "https://docs.m5stack.com/en/arduino/papermono/m5pm1_m5ioe1",
@@ -12826,7 +12859,7 @@
       "bytes": 1919
     },
     "README.md": {
-      "sha256": "877e46a670362ec7c256213cd34e1c83662e7790c1f9fa8b312c36993eb44bc5",
+      "sha256": "adbc244693651c81012cbe119d48889cdefdb1fab849396bc2cb139b3a04d768",
       "bytes": 12951
     },
     "build-records/arduino-inventory.json": {
@@ -23558,6 +23591,34 @@
     "devices/nesso-n1/arduino-docs/quickstart-bargraph/firmware.json": {
       "sha256": "986b7d9def261fd24a2c2da90d4eb6ebaf854833093502e9e77c4791ce305f44",
       "bytes": 5672
+    },
+    "devices/papermono/arduino-docs/imu/sketch/imu/imu.ino": {
+      "sha256": "906baa7cb18fc9451451aca6295f508fc168c12f4d6232fa5fcd75f6e914aa6f",
+      "bytes": 1428
+    },
+    "devices/papermono/arduino-docs/imu/migration.ino.bin": {
+      "sha256": "5b9e6aca2975ba11db1a9a359786e876754742d8c9539ab80fa5e90ee38fd74d",
+      "bytes": 616240
+    },
+    "devices/papermono/arduino-docs/imu/migration.ino.bootloader.bin": {
+      "sha256": "a72dbf079fb8c2ab607f2d7d81640cdc51a39c37222e519ebc884760c742573e",
+      "bytes": 20112
+    },
+    "devices/papermono/arduino-docs/imu/migration.ino.partitions.bin": {
+      "sha256": "ace02503447d0f470692e65fa76002f2d77a92dc81cd3813d8aa66718d716da9",
+      "bytes": 3072
+    },
+    "devices/papermono/arduino-docs/imu/migration.ino.merged.bin": {
+      "sha256": "1e24e9e8f8b2377b27bb959e69b6c5b67ba091c231b4b91033280eff8965a7dc",
+      "bytes": 16777216
+    },
+    "devices/papermono/arduino-docs/imu/migration.ino.elf": {
+      "sha256": "67124fb520a52ff01dff98bafa2a3de14625a73d041075f2391dc8a3e0cffdb0",
+      "bytes": 12589344
+    },
+    "devices/papermono/arduino-docs/imu/firmware.json": {
+      "sha256": "5ca52a8c9061d1dd659dfc2d5b26a461131345e335b74997cb85e57c08e995a9",
+      "bytes": 9532
     }
   },
   "local_files": {
@@ -24133,7 +24194,7 @@
   "arduino_rebuild": {
     "recipe": "build-records/rebuild-2026-11-26.md",
     "validation_summary": "evidence/arduino-path-clean-summary.json",
-    "published_cases": 358,
+    "published_cases": 359,
     "storage": "git-lfs"
   },
   "arduino_docs_index": {
@@ -24204,35 +24265,6 @@
             "python3 $SIM_SRC/tools/run-nesso-n1-docs.py $SIM $ROM_DIR/esp32c6_rev0_rom.elf $FIRMWARE_DIR/nesso-n1 $OUT --stock $FIXTURES_DIR/agent-c6a/downloads/nesso-n1.bin --commit 4e257b6be8ee0ed706c2e509d8f31ef7472a424b --wall-timeout 360 --jobs 2",
             "python3 \"$SIM_SRC/tools/run-nesso-n1-lora.py\" \"$SIM\" \"$ROM_DIR/esp32c6_rev0_rom.elf\" \"$FIRMWARE_DIR/nesso-n1\" \"$PEER_OUT/lora-peer\" --commit 4e257b6be8ee0ed706c2e509d8f31ef7472a424b --wall-timeout 240",
             "python3 \"$SIM_SRC/tools/run-nesso-n1-lora.py\" \"$SIM\" \"$ROM_DIR/esp32c6_rev0_rom.elf\" \"$FIRMWARE_DIR/nesso-n1\" \"$PEER_OUT/lora-isolated\" --commit 4e257b6be8ee0ed706c2e509d8f31ef7472a424b --wall-timeout 240 --isolated"
-          ]
-        },
-        "historical_runtime": "9ac09fb79cefe4a2cb6f911172ffa6cbdfbd784a",
-        "original_firmware_replay_verdict": "PASS"
-      },
-      {
-        "device_id": "papermono",
-        "case": "imu",
-        "docs_url": "https://docs.m5stack.com/en/arduino/papermono/imu",
-        "docs_revision": "7219cc9286c39b463da84053deee40bc234625db",
-        "docs_location": {
-          "path_at_revision": "static/en/arduino/papermono/imu.md",
-          "section": "Build Requirements",
-          "code_first_line": 14
-        },
-        "sketch_sha256": "906baa7cb18fc9451451aca6295f508fc168c12f4d6232fa5fcd75f6e914aa6f",
-        "publication": "WITHHELD",
-        "historical_verdict": "PASS",
-        "rebuilt_verdict": "FAIL",
-        "original_firmware_sha256": "e739badce88a8a18fe791f51d34597494e5673a5985cb94a765fe8b4afc9ffed",
-        "rebuilt_firmware_sha256": "1e24e9e8f8b2377b27bb959e69b6c5b67ba091c231b4b91033280eff8965a7dc",
-        "esp32sim": {
-          "source_commit": "4e257b6be8ee0ed706c2e509d8f31ef7472a424b",
-          "runtime_sha256": "fee493b91fa122fa511d55636ab7289581b1c14adefd7ae7ac06e9631f3fdd26",
-          "boards": [
-            "m5stack-papermono"
-          ],
-          "run_commands": [
-            "python3 $SIM_SRC/tools/run-paper-docs.py papermono $SIM $FIRMWARE_DIR/papermono $OUT --rom-dir $ROM_DIR --source 4e257b6be8ee0ed706c2e509d8f31ef7472a424b --jobs 4 --sd $FIXTURES_DIR/agent-s3d/followup/mono-seed.img"
           ]
         },
         "historical_runtime": "9ac09fb79cefe4a2cb6f911172ffa6cbdfbd784a",

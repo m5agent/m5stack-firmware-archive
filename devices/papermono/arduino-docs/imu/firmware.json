@@ -1,0 +1,215 @@
+{
+  "device_id": "papermono",
+  "case": "imu",
+  "source": "arduino-docs",
+  "docs_url": "https://docs.m5stack.com/en/arduino/papermono/imu",
+  "docs_revision": "7219cc9286c39b463da84053deee40bc234625db",
+  "docs_location": {
+    "path_at_revision": "static/en/arduino/papermono/imu.md",
+    "section": "Build Requirements",
+    "code_first_line": 14
+  },
+  "sketch_sha256": "906baa7cb18fc9451451aca6295f508fc168c12f4d6232fa5fcd75f6e914aa6f",
+  "expected_behavior": "PaperMono IMU 6-Axis Motion Sensor. Inject two distinct orientations and verify axis readings on the documented output.",
+  "sketch_files": {
+    "imu.ino": {
+      "path": "devices/papermono/arduino-docs/imu/sketch/imu/imu.ino",
+      "storage": "public",
+      "sha256": "906baa7cb18fc9451451aca6295f508fc168c12f4d6232fa5fcd75f6e914aa6f",
+      "bytes": 1428
+    }
+  },
+  "source_type": "inline",
+  "rebuild_recipe": "build-records/rebuild-2026-11-27-matrix.md",
+  "toolchain": {
+    "fqbn": "m5stack:esp32:m5stack_papers3",
+    "arduino_cli": "1.3.1",
+    "board_package": "m5stack:esp32@3.2.5"
+  },
+  "compatibility_note": "Docs minimum exceeds the requested package. Build receipt exercises 3.2.5.",
+  "files": {
+    "migration.ino.bin": {
+      "path": "devices/papermono/arduino-docs/imu/migration.ino.bin",
+      "storage": "git-lfs",
+      "sha256": "5b9e6aca2975ba11db1a9a359786e876754742d8c9539ab80fa5e90ee38fd74d",
+      "bytes": 616240
+    },
+    "migration.ino.bootloader.bin": {
+      "path": "devices/papermono/arduino-docs/imu/migration.ino.bootloader.bin",
+      "storage": "git-lfs",
+      "sha256": "a72dbf079fb8c2ab607f2d7d81640cdc51a39c37222e519ebc884760c742573e",
+      "bytes": 20112
+    },
+    "migration.ino.partitions.bin": {
+      "path": "devices/papermono/arduino-docs/imu/migration.ino.partitions.bin",
+      "storage": "git-lfs",
+      "sha256": "ace02503447d0f470692e65fa76002f2d77a92dc81cd3813d8aa66718d716da9",
+      "bytes": 3072
+    },
+    "migration.ino.merged.bin": {
+      "path": "devices/papermono/arduino-docs/imu/migration.ino.merged.bin",
+      "storage": "git-lfs",
+      "sha256": "1e24e9e8f8b2377b27bb959e69b6c5b67ba091c231b4b91033280eff8965a7dc",
+      "bytes": 16777216
+    },
+    "migration.ino.elf": {
+      "path": "devices/papermono/arduino-docs/imu/migration.ino.elf",
+      "storage": "git-lfs",
+      "sha256": "67124fb520a52ff01dff98bafa2a3de14625a73d041075f2391dc8a3e0cffdb0",
+      "bytes": 12589344
+    }
+  },
+  "merged_image": "migration.ino.merged.bin",
+  "flash_layout": {
+    "merged_offset": "0x0",
+    "segments": {
+      "app": {
+        "file": "migration.ino.bin",
+        "offset": "0x10000"
+      },
+      "bootloader": {
+        "file": "migration.ino.bootloader.bin",
+        "offset": "0x0"
+      },
+      "partitions": {
+        "file": "migration.ino.partitions.bin",
+        "offset": "0x8000"
+      }
+    }
+  },
+  "original_build": {
+    "firmware_sha256": "e739badce88a8a18fe791f51d34597494e5673a5985cb94a765fe8b4afc9ffed",
+    "verdict": "PASS",
+    "evidence": "https://github.com/m5agent/agent-work-logs/tree/6806ff46edbe0a5d3c7a28059ca1e6b0adbd6d2e/records/esp32sim/2026-11-27-lx6b-integration"
+  },
+  "validation": {
+    "verdict": "PASS",
+    "original_verdict": "PASS",
+    "match": true,
+    "lane": "native virtual-device validation",
+    "firmware_sha256": "1e24e9e8f8b2377b27bb959e69b6c5b67ba091c231b4b91033280eff8965a7dc",
+    "esp32sim": {
+      "source_commit": "c725503807a458cb817bfe980c787e9f6b15fa3d",
+      "runtime_sha256": "4cb97951e579ae814fc5b9d1ffa967c778952f0801e4aec7789204860e67a3d7",
+      "boards": [
+        "m5stack-papermono"
+      ],
+      "run_commands": [
+        "python3 $SIM_SRC/tools/run-paper-docs.py papermono $SIM $FIRMWARE_DIR/papermono $OUT --rom-dir $ROM_DIR --source c725503807a458cb817bfe980c787e9f6b15fa3d --case imu --jobs 1"
+      ],
+      "rom_sha256": "c0ce0f338d1de1bdc6efbef1591779a2a42c1ab7d759d3c6ae8ae63a7dd34cfd"
+    },
+    "runs": [
+      {
+        "board": "m5stack-papermono",
+        "run_command": "python3 $SIM_SRC/tools/run-paper-docs.py papermono $SIM $FIRMWARE_DIR/papermono $OUT --rom-dir $ROM_DIR --source c725503807a458cb817bfe980c787e9f6b15fa3d --case imu --jobs 1",
+        "check_command": "python3 $SIM_SRC/tools/check-paper-docs.py $OUT",
+        "verdict": "PASS",
+        "checker": {
+          "case": "imu",
+          "verdict": "PASS",
+          "reason": "BMI270 reads and all six displayed axes match both injected states and the stationary control"
+        },
+        "captures": {
+          "input": {
+            "png_sha256": "6bc21fbc69517c36cdada7c48a21a8bdd89f7300030067b2cb55528e11208b7c",
+            "log_sha256": "7c2c0db542623f49f4e701bcbc7ca3036567a491eae143f6453bc9001819aa5b",
+            "guest_limit_seconds": 14.5,
+            "fixture_sha256": {
+              "imu.txt": "918e37a6c4be88eeaff4535a7e4c20a1da358aab50210277c6a42ae122191997"
+            }
+          },
+          "control": {
+            "png_sha256": "bea0c3c7fb9e733bfb867536d40e5a0e97e59e2f67355b091e175a9c68cf99bc",
+            "log_sha256": "e66470b128400ed0a1cf1fd2c350aec2ac1ebefe46e62aeb1cef56634578e554",
+            "guest_limit_seconds": 14.5,
+            "fixture_sha256": {}
+          },
+          "first": {
+            "png_sha256": "881fa8789ef2107210671de0a04a793cdb16c28a0109ce6e7d73a590658b086a",
+            "log_sha256": "7dd46e09a9bf276769b30893965c6feaee0f37d484f41fcd86b8a5c5f4d3bc1c",
+            "guest_limit_seconds": 8,
+            "fixture_sha256": {
+              "imu-first.txt": "b2c1f1e9a328ea9ce2b70bf4152d9ed49f07660564a98afd5adae4736aa9b888"
+            }
+          }
+        }
+      },
+      {
+        "board": "m5stack-papermono",
+        "run_command": "python3 $SIM_SRC/tools/run-paper-docs.py papermono $SIM $FIRMWARE_DIR/papermono $OUT --rom-dir $ROM_DIR --source c725503807a458cb817bfe980c787e9f6b15fa3d --case imu --jobs 1",
+        "check_command": "python3 $SIM_SRC/tools/check-paper-docs.py $OUT",
+        "verdict": "PASS",
+        "checker": {
+          "case": "imu",
+          "verdict": "PASS",
+          "reason": "BMI270 reads and all six displayed axes match both injected states and the stationary control"
+        },
+        "captures": {
+          "input": {
+            "png_sha256": "6bc21fbc69517c36cdada7c48a21a8bdd89f7300030067b2cb55528e11208b7c",
+            "log_sha256": "458eb972e76f89ec9fe94f871a46df50eaef8834276abf4ff3f657b663aa122b",
+            "guest_limit_seconds": 14.5,
+            "fixture_sha256": {
+              "imu.txt": "918e37a6c4be88eeaff4535a7e4c20a1da358aab50210277c6a42ae122191997"
+            }
+          },
+          "control": {
+            "png_sha256": "bea0c3c7fb9e733bfb867536d40e5a0e97e59e2f67355b091e175a9c68cf99bc",
+            "log_sha256": "9d260d4dbc0d3bb747ef4f0f177c70c1dc6aa5f5824b08884adda2954bae9ef3",
+            "guest_limit_seconds": 14.5,
+            "fixture_sha256": {}
+          },
+          "first": {
+            "png_sha256": "881fa8789ef2107210671de0a04a793cdb16c28a0109ce6e7d73a590658b086a",
+            "log_sha256": "3d09059cdea8fd0cfafbe130ad11bbc902cb7b98340779ede1ce3e0506843882",
+            "guest_limit_seconds": 8,
+            "fixture_sha256": {
+              "imu-first.txt": "b2c1f1e9a328ea9ce2b70bf4152d9ed49f07660564a98afd5adae4736aa9b888"
+            }
+          }
+        }
+      }
+    ],
+    "previous_withholding": {
+      "device_id": "papermono",
+      "case": "imu",
+      "docs_url": "https://docs.m5stack.com/en/arduino/papermono/imu",
+      "docs_revision": "7219cc9286c39b463da84053deee40bc234625db",
+      "docs_location": {
+        "path_at_revision": "static/en/arduino/papermono/imu.md",
+        "section": "Build Requirements",
+        "code_first_line": 14
+      },
+      "sketch_sha256": "906baa7cb18fc9451451aca6295f508fc168c12f4d6232fa5fcd75f6e914aa6f",
+      "publication": "WITHHELD",
+      "historical_verdict": "PASS",
+      "rebuilt_verdict": "FAIL",
+      "original_firmware_sha256": "e739badce88a8a18fe791f51d34597494e5673a5985cb94a765fe8b4afc9ffed",
+      "rebuilt_firmware_sha256": "1e24e9e8f8b2377b27bb959e69b6c5b67ba091c231b4b91033280eff8965a7dc",
+      "esp32sim": {
+        "source_commit": "4e257b6be8ee0ed706c2e509d8f31ef7472a424b",
+        "runtime_sha256": "fee493b91fa122fa511d55636ab7289581b1c14adefd7ae7ac06e9631f3fdd26",
+        "boards": [
+          "m5stack-papermono"
+        ],
+        "run_commands": [
+          "python3 $SIM_SRC/tools/run-paper-docs.py papermono $SIM $FIRMWARE_DIR/papermono $OUT --rom-dir $ROM_DIR --source 4e257b6be8ee0ed706c2e509d8f31ef7472a424b --jobs 4 --sd $FIXTURES_DIR/agent-s3d/followup/mono-seed.img"
+        ]
+      },
+      "historical_runtime": "9ac09fb79cefe4a2cb6f911172ffa6cbdfbd784a",
+      "original_firmware_replay_verdict": "PASS"
+    },
+    "resolution": "The former whole-frame oracle sampled continuously changing motion. The new checker decodes both headings and six axis values for two held inputs and a stationary control, and confirms BMI270 reads."
+  },
+  "reproducibility": {
+    "double_build": "BYTE-IDENTICAL",
+    "scan": {
+      "status": "PASS",
+      "stdout": "Scanned 5 files with strings -a. Private path or identity matches: 0.\nEspressif prefix /IDF/components/ (311 strings)\nEspressif prefix /builds/idf/crosstool-NG/ (156 strings)\nEspressif prefix /home/runner/.espressif/tools/xtensa-esp-elf/ (860 strings)\nEspressif prefix /home/runner/work/esp32-arduino-lib-builder/ (2083 strings)\n",
+      "stderr": ""
+    },
+    "build_sketch_name": "migration"
+  },
+  "verdict": "PASS"
+}
