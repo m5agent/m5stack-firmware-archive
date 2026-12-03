@@ -29,6 +29,32 @@ python3 tools/verify.py
 [Cardputer-ADV UIFlow2 源码例程](devices/cardputer-adv/uiflow2/README.md)
 保留实际执行的 MicroPython 源码、CAP 测试结果和官方固件下载散列。
 
+## 文档站模拟器
+
+文档站的 `scripts/emulator/stage-firmware.mjs` 从 [index.json](index.json) 读取
+`verdict: PASS` 的用例，使用 `device_id`、`case`、`firmware_sha256`、
+`docs_location`、`sketch_sha256` 和用例清单中的合并镜像路径。脚本校验镜像与
+草图后，将匹配的文档代码块绑定到对应固件。修改用例固件或 SHA-256 后，需用
+`--update-manifest` 重新生成文档站的 `config/emulator-manifest.json`，并部署
+重新生成的静态固件资产。
+
+### M5GFX 0.3.0 屏幕方向
+
+从 0.2.29 升到 0.3.0 时，下列 17 个归档镜像所用例程的绝对方向编号发生变化。
+在这些例程中，将旧调用 `setRotation(n)` 改为 `setRotation((n + 3) % 4)`
+可保持原方向。重新编译后，应以新镜像和新 SHA-256 复测。历史镜像及其验证记录
+保留原样。参见 [M5GFX 0.3.0](https://github.com/m5stack/M5GFX/releases/tag/0.3.0)、
+[#304](https://github.com/m5stack/M5GFX/pull/304) 和 [#306](https://github.com/m5stack/M5GFX/pull/306)。
+
+| 机型 | 用例 | 直接用旧参数升级后的方向变化 |
+| --- | --- | --- |
+| `cardputer` | `ir_nec`、`keyboard`、`mic`、`sdcard` | `1` 横屏 → 竖屏 |
+| `cardputer-adv` | `ir_nec`、`keyboard`、`mic`、`sdcard` | `1` 横屏 → 竖屏 |
+| `core2` | `button`、`mic`、`rtc`、`touch-2` | `1` 横屏 → 竖屏 |
+| `core2` | `touch-1` | `0` 竖屏 → 横屏 |
+| `cores3` | `mic`、`speaker` | `1` 横屏 → 竖屏 |
+| `stackchan` | `mic`、`speaker` | `1` 横屏 → 竖屏 |
+
 ## esp32sim 复测
 
 从 [esp32sim 固定提交](https://github.com/m5agent/esp32sim/tree/76e8b35710d1879e073f73c4a03bd11b216fb95f)构建。以下命令在本仓库根目录执行。两个批量脚本包含每个用例的完整命令和输入，输出目录必须是新目录。Cardputer-Adv 的 SD 文件用例连续使用同一张可写卡来检查数据持久化。
