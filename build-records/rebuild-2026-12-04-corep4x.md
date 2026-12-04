@@ -10,6 +10,7 @@ Use macOS arm64 Arduino CLI 1.6.0, M5Stack board package 3.3.10-a, M5Unified
 level exposes the unmodified M5GFX detector's board ID on the guest console.
 
 ```sh
+export ARDUINO_DIRECTORIES_USER="$PWD/user"
 index=https://static-cdn.m5stack.com/resource/arduino/package_m5stack_index.json
 arduino-cli core update-index --additional-urls "$index"
 arduino-cli core install m5stack:esp32@3.3.10-a --additional-urls "$index"

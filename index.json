@@ -23899,8 +23899,8 @@
       "bytes": 9532
     },
     "build-records/rebuild-2026-12-04-corep4x.md": {
-      "sha256": "7f002f3291870c0319c6e498128ff5c8c93bd13ebe84de0f9048678504a35002",
-      "bytes": 3585
+      "sha256": "8d464da35901621dfa866c1b284ffb6d1b52ce057a2f3c999b1bb030ed1835fe",
+      "bytes": 3629
     },
     "devices/corep4x/arduino-docs/battery/firmware.json": {
       "sha256": "6206436761cccfc19e16e97346c332cb383543349ff6ad61cd6335d660b20778",
