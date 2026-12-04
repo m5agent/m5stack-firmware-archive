@@ -1,0 +1,132 @@
+{
+  "device_id": "corep4x",
+  "case": "user-demo",
+  "source": "esp-idf",
+  "source_url": "https://github.com/m5stack/M5CoreP4X-UserDemo/tree/2bd4c4435ccb2d9deebe5783bf3b4fb3aed80923",
+  "source_revision": "2bd4c4435ccb2d9deebe5783bf3b4fb3aed80923",
+  "source_files": {
+    "dependencies.lock": {
+      "path": "devices/corep4x/esp-idf/user-demo/dependencies.lock",
+      "sha256": "961340f7cf753d760b7f96b6984ee793a1bc1909e4c515d1907068253fe561d9",
+      "bytes": 9376,
+      "storage": "public"
+    },
+    "sdkconfig.defaults": {
+      "path": "devices/corep4x/esp-idf/user-demo/sdkconfig.defaults",
+      "sha256": "a4e0b178341dc4774be3465afe8b5163ef611eda2de93154b6d47d1c7a1baad1",
+      "bytes": 2426,
+      "storage": "public"
+    },
+    "partitions.csv": {
+      "path": "devices/corep4x/esp-idf/user-demo/partitions.csv",
+      "sha256": "da1000240f66a59f870d8b4d6993bda66ad1f4f441aadedd67715bf3d2126b07",
+      "bytes": 328,
+      "storage": "public"
+    },
+    "LICENSE": {
+      "path": "devices/corep4x/esp-idf/user-demo/LICENSE",
+      "sha256": "2b1a9319c51c3da294d4a8373f56cadcabfcbd1fc7290e12cd8700588fc6077f",
+      "bytes": 1082,
+      "storage": "public"
+    }
+  },
+  "rebuild_recipe": "build-records/rebuild-2026-12-04-corep4x.md",
+  "submodules": {
+    "M5IOE1": "846eec7d05e25c09013be2acdb8804487f48a62e",
+    "M5PM1": "be9a5456c007c333e7ac963f33bfde1ffa5d82ee"
+  },
+  "toolchain": {
+    "esp_idf": "v6.1",
+    "esp_idf_commit": "fff9895c82d744c7237be8847347bdd1b07c6643",
+    "riscv_gcc": "15.2.0",
+    "esptool": "5.7.0"
+  },
+  "files": {
+    "user-demo.merged.bin": {
+      "path": "devices/corep4x/esp-idf/user-demo/user-demo.merged.bin",
+      "sha256": "858b1c2194a9be201731c141ce87f4887149affef36b343cbc9761fddb278970",
+      "bytes": 16777216,
+      "storage": "git-lfs"
+    },
+    "bootloader.bin": {
+      "path": "devices/corep4x/esp-idf/user-demo/bootloader.bin",
+      "sha256": "a6681802def8f03d5884bdba75356e1503d7923a8dc656af7414139595ed0526",
+      "bytes": 25024,
+      "storage": "git-lfs"
+    },
+    "partition-table.bin": {
+      "path": "devices/corep4x/esp-idf/user-demo/partition-table.bin",
+      "sha256": "d630d0773c914d0692d19ba2c2e7d85f70e8c2e6de9a05a82191975cbff370b5",
+      "bytes": 3072,
+      "storage": "git-lfs"
+    },
+    "user-demo.app.bin": {
+      "path": "devices/corep4x/esp-idf/user-demo/user-demo.app.bin",
+      "sha256": "6db8f4ef9ad5144dde808cdd4b335017bb1129d81c49244ebf1da24434110ad4",
+      "bytes": 8839776,
+      "storage": "git-lfs"
+    },
+    "storage.bin": {
+      "path": "devices/corep4x/esp-idf/user-demo/storage.bin",
+      "sha256": "a6481a3538db3cef6618a0aead0ce64a75a0541a00cae05c40dea6afa2e9c3c1",
+      "bytes": 3145728,
+      "storage": "git-lfs"
+    }
+  },
+  "merged_image": "user-demo.merged.bin",
+  "flash_layout": {
+    "merged_offset": "0x0",
+    "segments": {
+      "bootloader": {
+        "file": "bootloader.bin",
+        "offset": "0x2000"
+      },
+      "partition_table": {
+        "file": "partition-table.bin",
+        "offset": "0x9000"
+      },
+      "app": {
+        "file": "user-demo.app.bin",
+        "offset": "0x20000"
+      },
+      "storage": {
+        "file": "storage.bin",
+        "offset": "0xc20000"
+      }
+    }
+  },
+  "validation": {
+    "lane": "virtual-device validation (native esp32sim)",
+    "verdict": "PARTIAL",
+    "board": "m5stack-corep4x",
+    "firmware_sha256": "858b1c2194a9be201731c141ce87f4887149affef36b343cbc9761fddb278970",
+    "source_commit": "f0c2b85d2dc958ceda3e5a370b20114732a5e37f",
+    "runtime_sha256": "a33d958ea39c6f2f0e42cbde5f5d59c60c83b25fd276863ee150ee79ee031843",
+    "rom_sha256": "90e723f71fe4701adee7e40bfab6971d8ecf5e356f4d5a81e77743248abc3a97",
+    "framebuffer": {
+      "width": 480,
+      "height": 480,
+      "sha256": "977c5154bc4f4e76e0525ab4fc4b489f4b11808d1bcfb7dbadbaed780f79d09c"
+    },
+    "run_command": [
+      "$ESP32SIM_P4",
+      "--board",
+      "m5stack-corep4x",
+      "--boot",
+      "rom",
+      "--rom",
+      "$ESP32SIM_ROM_DIR/esp32p4_rev300_rom.elf",
+      "--flash-image",
+      "$USER_DEMO_BIN",
+      "--max-seconds",
+      "10",
+      "--console",
+      "both",
+      "--tft-png",
+      "$OUT/frame.png",
+      "--script",
+      "tools/corep4x/user-demo.txt"
+    ],
+    "observed": "LVGL startup UI, RTC setup and touch dismissal of the USB PHY eFuse dialog. USB PHY eFuse programming and Ethernet MAC initialization failed in the virtual device."
+  }
+}

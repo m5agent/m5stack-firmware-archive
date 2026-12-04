@@ -12843,12 +12843,290 @@
           "python3 $SIM_SRC/tools/run-nesso-n1-docs.py $SIM $ROM_DIR/esp32c6_rev0_rom.elf $FIRMWARE_DIR/nesso-n1 $OUT --stock $FIXTURES_DIR/agent-c6a/downloads/nesso-n1.bin --commit 4e257b6be8ee0ed706c2e509d8f31ef7472a424b --wall-timeout 360 --jobs 2"
         ]
       }
+    },
+    {
+      "device_id": "corep4x",
+      "case": "display",
+      "source": "arduino-docs",
+      "docs_url": "https://docs.m5stack.com/en/arduino/corep4x/display",
+      "docs_revision": "53828a509afc86805d72f44982351a7bcfa42fd7",
+      "sketch_sha256": "eb95c58d06822ce347a50fe36f2c83af39aaf03ea20c021f16f56d1e620b8a4b",
+      "docs_location": {
+        "path_at_revision": "static/en/arduino/corep4x/display.md",
+        "section": "Example Program",
+        "code_first_line": 19
+      },
+      "manifest": "devices/corep4x/arduino-docs/display/firmware.json",
+      "lane": "virtual-device validation (native esp32sim)",
+      "firmware_sha256": "37de37e35da548ad3ba05336cc9b503e42438a436f932c5c30f88feba6657ac9",
+      "original_build": {
+        "firmware_sha256": "37de37e35da548ad3ba05336cc9b503e42438a436f932c5c30f88feba6657ac9",
+        "verdict": "PASS",
+        "note": "First build used compiler prefix maps and was the tested image."
+      },
+      "verdict": "PASS",
+      "esp32sim": {
+        "lane": "virtual-device validation (native esp32sim)",
+        "verdict": "PASS",
+        "board": "m5stack-corep4x",
+        "firmware_sha256": "37de37e35da548ad3ba05336cc9b503e42438a436f932c5c30f88feba6657ac9",
+        "source_commit": "f0c2b85d2dc958ceda3e5a370b20114732a5e37f",
+        "runtime_sha256": "a33d958ea39c6f2f0e42cbde5f5d59c60c83b25fd276863ee150ee79ee031843",
+        "rom_sha256": "90e723f71fe4701adee7e40bfab6971d8ecf5e356f4d5a81e77743248abc3a97",
+        "framebuffer": {
+          "width": 480,
+          "height": 480,
+          "sha256": "2e25f8338d2aa485bb2201146597e1e10db89987796bcb2f31b6e5d44976ee15"
+        },
+        "run_command": [
+          "tools/corep4x/run.sh",
+          "display",
+          "$OUT"
+        ],
+        "observed": "Board 31 and display: 480 x 480. Upright CORE P4X text and six expected color bars."
+      }
+    },
+    {
+      "device_id": "corep4x",
+      "case": "touch",
+      "source": "arduino-docs",
+      "docs_url": "https://docs.m5stack.com/en/arduino/corep4x/touch",
+      "docs_revision": "4b2c32fe47a3783698ae01c066cc55da616e58c3",
+      "sketch_sha256": "2bb95c73f8d2f01b4fbd4fde12d400097a6f84198aed39e9137fd60071b3a2de",
+      "docs_location": {
+        "path_at_revision": "static/en/arduino/corep4x/touch.md",
+        "section": "Single Touch",
+        "code_first_line": 19
+      },
+      "manifest": "devices/corep4x/arduino-docs/touch/firmware.json",
+      "lane": "virtual-device validation (native esp32sim)",
+      "firmware_sha256": "ed2f533f17c3e44d41d23457c1b55c8479ea77a8c4f75de3f185f21da9e26332",
+      "original_build": {
+        "firmware_sha256": "ed2f533f17c3e44d41d23457c1b55c8479ea77a8c4f75de3f185f21da9e26332",
+        "verdict": "PASS",
+        "note": "First build used compiler prefix maps and was the tested image."
+      },
+      "verdict": "PASS",
+      "esp32sim": {
+        "lane": "virtual-device validation (native esp32sim)",
+        "verdict": "PASS",
+        "board": "m5stack-corep4x",
+        "firmware_sha256": "ed2f533f17c3e44d41d23457c1b55c8479ea77a8c4f75de3f185f21da9e26332",
+        "source_commit": "f0c2b85d2dc958ceda3e5a370b20114732a5e37f",
+        "runtime_sha256": "a33d958ea39c6f2f0e42cbde5f5d59c60c83b25fd276863ee150ee79ee031843",
+        "rom_sha256": "90e723f71fe4701adee7e40bfab6971d8ecf5e356f4d5a81e77743248abc3a97",
+        "framebuffer": {
+          "width": 480,
+          "height": 480,
+          "sha256": "386f949055875630b8ad05aff5e18614f7ca34d54ae87e852a9c8ec7d8418d07"
+        },
+        "run_command": [
+          "tools/corep4x/run.sh",
+          "touch",
+          "$OUT"
+        ],
+        "observed": "Board 31. Tap acknowledged at (160,230), drag redraw at (270,240), released frame shows Clicks: 1."
+      }
+    },
+    {
+      "device_id": "corep4x",
+      "case": "multi-touch",
+      "source": "arduino-docs",
+      "docs_url": "https://docs.m5stack.com/en/arduino/corep4x/touch",
+      "docs_revision": "4b2c32fe47a3783698ae01c066cc55da616e58c3",
+      "sketch_sha256": "15931bc6eefe59122d499e9548e1d957825f31a3af12b3147de126cc1a2d060e",
+      "docs_location": {
+        "path_at_revision": "static/en/arduino/corep4x/touch.md",
+        "section": "Multi Touch",
+        "code_first_line": 119
+      },
+      "manifest": "devices/corep4x/arduino-docs/multi-touch/firmware.json",
+      "lane": "virtual-device validation (native esp32sim)",
+      "firmware_sha256": "bf74435f2baed7f944d3a6f789b76526f1c9dcd01bee5f4b7a23a8c95da3ab77",
+      "original_build": {
+        "firmware_sha256": "bf74435f2baed7f944d3a6f789b76526f1c9dcd01bee5f4b7a23a8c95da3ab77",
+        "verdict": "PASS",
+        "note": "First build used compiler prefix maps and was the tested image."
+      },
+      "verdict": "PASS",
+      "esp32sim": {
+        "lane": "virtual-device validation (native esp32sim)",
+        "verdict": "PASS",
+        "board": "m5stack-corep4x",
+        "firmware_sha256": "bf74435f2baed7f944d3a6f789b76526f1c9dcd01bee5f4b7a23a8c95da3ab77",
+        "source_commit": "f0c2b85d2dc958ceda3e5a370b20114732a5e37f",
+        "runtime_sha256": "a33d958ea39c6f2f0e42cbde5f5d59c60c83b25fd276863ee150ee79ee031843",
+        "rom_sha256": "90e723f71fe4701adee7e40bfab6971d8ecf5e356f4d5a81e77743248abc3a97",
+        "framebuffer": {
+          "width": 480,
+          "height": 480,
+          "sha256": "a00e9c1168eaaa2ed7466817f3b967329fa945167053c14f66669879ab6b2cf9"
+        },
+        "run_command": [
+          "tools/corep4x/run.sh",
+          "multi-touch",
+          "$OUT"
+        ],
+        "observed": "Board 31. Contact count 1,2,2,1,0. Drag to (190,250) while (310,260) remains pressed."
+      }
+    },
+    {
+      "device_id": "corep4x",
+      "case": "rtc",
+      "source": "arduino-docs",
+      "docs_url": "https://docs.m5stack.com/en/arduino/corep4x/rtc",
+      "docs_revision": "53828a509afc86805d72f44982351a7bcfa42fd7",
+      "sketch_sha256": "ef9c9ca53f5f4de4f8ec24e63e0cc9a831220232cc2c1e5051f16492e8e13f21",
+      "docs_location": {
+        "path_at_revision": "static/en/arduino/corep4x/rtc.md",
+        "section": "RTC Time Setting",
+        "code_first_line": 19
+      },
+      "manifest": "devices/corep4x/arduino-docs/rtc/firmware.json",
+      "lane": "virtual-device validation (native esp32sim)",
+      "firmware_sha256": "3315af77d6e88abb64425f5b500273454b485ede61c0a36de8c2678340883666",
+      "original_build": {
+        "firmware_sha256": "3315af77d6e88abb64425f5b500273454b485ede61c0a36de8c2678340883666",
+        "verdict": "PASS",
+        "note": "First build used compiler prefix maps and was the tested image."
+      },
+      "verdict": "PASS",
+      "esp32sim": {
+        "lane": "virtual-device validation (native esp32sim)",
+        "verdict": "PASS",
+        "board": "m5stack-corep4x",
+        "firmware_sha256": "3315af77d6e88abb64425f5b500273454b485ede61c0a36de8c2678340883666",
+        "source_commit": "f0c2b85d2dc958ceda3e5a370b20114732a5e37f",
+        "runtime_sha256": "a33d958ea39c6f2f0e42cbde5f5d59c60c83b25fd276863ee150ee79ee031843",
+        "rom_sha256": "90e723f71fe4701adee7e40bfab6971d8ecf5e356f4d5a81e77743248abc3a97",
+        "framebuffer": {
+          "width": 480,
+          "height": 480,
+          "sha256": "0da375e5a86bf22fdb834dc35ec5e426e8c676cc3a9ea8775d270ea2d2ae0014"
+        },
+        "run_command": [
+          "$ESP32SIM_P4",
+          "--board",
+          "m5stack-corep4x",
+          "--boot",
+          "rom",
+          "--rom",
+          "$ESP32SIM_ROM_DIR/esp32p4_rev300_rom.elf",
+          "--flash-image",
+          "$FIRMWARE",
+          "--max-seconds",
+          "6",
+          "--console",
+          "both",
+          "--tft-png",
+          "$OUT/frame.png"
+        ],
+        "observed": "Board 31. Guest sets 12:34:56, then the framebuffer displays 12:35:01."
+      }
+    },
+    {
+      "device_id": "corep4x",
+      "case": "battery",
+      "source": "arduino-docs",
+      "docs_url": "https://docs.m5stack.com/en/arduino/corep4x/battery",
+      "docs_revision": "53828a509afc86805d72f44982351a7bcfa42fd7",
+      "sketch_sha256": "d8481efc5fb1fd8a86f1b37023ea707886ad38c7874462f7bd59e72803b93af3",
+      "docs_location": {
+        "path_at_revision": "static/en/arduino/corep4x/battery.md",
+        "section": "Battery Status",
+        "code_first_line": 17
+      },
+      "manifest": "devices/corep4x/arduino-docs/battery/firmware.json",
+      "lane": "virtual-device validation (native esp32sim)",
+      "firmware_sha256": "c625881e476f7b6c95ab83884a954b14a050e3e5c2eb3c2d19bd87452bf00ea9",
+      "original_build": {
+        "firmware_sha256": "c625881e476f7b6c95ab83884a954b14a050e3e5c2eb3c2d19bd87452bf00ea9",
+        "verdict": "PASS",
+        "note": "First build used compiler prefix maps and was the tested image."
+      },
+      "verdict": "PASS",
+      "esp32sim": {
+        "lane": "virtual-device validation (native esp32sim)",
+        "verdict": "PASS",
+        "board": "m5stack-corep4x",
+        "firmware_sha256": "c625881e476f7b6c95ab83884a954b14a050e3e5c2eb3c2d19bd87452bf00ea9",
+        "source_commit": "f0c2b85d2dc958ceda3e5a370b20114732a5e37f",
+        "runtime_sha256": "a33d958ea39c6f2f0e42cbde5f5d59c60c83b25fd276863ee150ee79ee031843",
+        "rom_sha256": "90e723f71fe4701adee7e40bfab6971d8ecf5e356f4d5a81e77743248abc3a97",
+        "framebuffer": {
+          "width": 480,
+          "height": 480,
+          "sha256": "fbfca42886dd37201e8a003569d709f7bfaf04f4871c4dd8814068ce705a7eed"
+        },
+        "run_command": [
+          "$ESP32SIM_P4",
+          "--board",
+          "m5stack-corep4x",
+          "--boot",
+          "rom",
+          "--rom",
+          "$ESP32SIM_ROM_DIR/esp32p4_rev300_rom.elf",
+          "--flash-image",
+          "$FIRMWARE",
+          "--max-seconds",
+          "6",
+          "--console",
+          "both",
+          "--tft-png",
+          "$OUT/frame.png"
+        ],
+        "observed": "Board 31. Guest reports the virtual fixture as 3900 mV and 75%, with a matching status screen."
+      }
+    },
+    {
+      "device_id": "corep4x",
+      "case": "user-demo",
+      "source": "esp-idf",
+      "source_revision": "2bd4c4435ccb2d9deebe5783bf3b4fb3aed80923",
+      "manifest": "devices/corep4x/esp-idf/user-demo/firmware.json",
+      "lane": "virtual-device validation (native esp32sim)",
+      "firmware_sha256": "858b1c2194a9be201731c141ce87f4887149affef36b343cbc9761fddb278970",
+      "verdict": "PARTIAL",
+      "esp32sim": {
+        "lane": "virtual-device validation (native esp32sim)",
+        "verdict": "PARTIAL",
+        "board": "m5stack-corep4x",
+        "firmware_sha256": "858b1c2194a9be201731c141ce87f4887149affef36b343cbc9761fddb278970",
+        "source_commit": "f0c2b85d2dc958ceda3e5a370b20114732a5e37f",
+        "runtime_sha256": "a33d958ea39c6f2f0e42cbde5f5d59c60c83b25fd276863ee150ee79ee031843",
+        "rom_sha256": "90e723f71fe4701adee7e40bfab6971d8ecf5e356f4d5a81e77743248abc3a97",
+        "framebuffer": {
+          "width": 480,
+          "height": 480,
+          "sha256": "977c5154bc4f4e76e0525ab4fc4b489f4b11808d1bcfb7dbadbaed780f79d09c"
+        },
+        "run_command": [
+          "$ESP32SIM_P4",
+          "--board",
+          "m5stack-corep4x",
+          "--boot",
+          "rom",
+          "--rom",
+          "$ESP32SIM_ROM_DIR/esp32p4_rev300_rom.elf",
+          "--flash-image",
+          "$USER_DEMO_BIN",
+          "--max-seconds",
+          "10",
+          "--console",
+          "both",
+          "--tft-png",
+          "$OUT/frame.png",
+          "--script",
+          "tools/corep4x/user-demo.txt"
+        ],
+        "observed": "LVGL startup UI, RTC setup and touch dismissal of the USB PHY eFuse dialog. USB PHY eFuse programming and Ethernet MAC initialization failed in the virtual device."
+      }
     }
   ],
   "public_files": {
     ".gitattributes": {
-      "sha256": "711e6630c3461c5d4d817dee045505f499f366419ee1a76f840152f6caba6e2d",
-      "bytes": 288
+      "sha256": "09018a78cbc7c3f1b928e00d029d1656fb4ca5afcc968283c4595af40bee146d",
+      "bytes": 364
     },
     ".gitignore": {
       "bytes": 22,
@@ -12859,8 +13137,8 @@
       "bytes": 1919
     },
     "README.md": {
-      "sha256": "adbc244693651c81012cbe119d48889cdefdb1fab849396bc2cb139b3a04d768",
-      "bytes": 12951
+      "sha256": "fd7d334029d93d3d5e538b57c7a840609cbfce2e57ca2736da3885416a37c487",
+      "bytes": 14898
     },
     "build-records/arduino-inventory.json": {
       "sha256": "8b3c329ecb30f8c389a3fc5c8e3b6b4f948685984151f15c361dec5a139983b4",
@@ -23619,6 +23897,190 @@
     "devices/papermono/arduino-docs/imu/firmware.json": {
       "sha256": "5ca52a8c9061d1dd659dfc2d5b26a461131345e335b74997cb85e57c08e995a9",
       "bytes": 9532
+    },
+    "build-records/rebuild-2026-12-04-corep4x.md": {
+      "sha256": "7f002f3291870c0319c6e498128ff5c8c93bd13ebe84de0f9048678504a35002",
+      "bytes": 3585
+    },
+    "devices/corep4x/arduino-docs/battery/firmware.json": {
+      "sha256": "6206436761cccfc19e16e97346c332cb383543349ff6ad61cd6335d660b20778",
+      "bytes": 4502
+    },
+    "devices/corep4x/arduino-docs/battery/sketch.ino.bin": {
+      "sha256": "48e07e4aea68f6e9b897355b9c36672cc254b696465b07b0b92fab6848571090",
+      "bytes": 575728
+    },
+    "devices/corep4x/arduino-docs/battery/sketch.ino.bootloader.bin": {
+      "sha256": "22c3bbdf150046433ab366629078d448aabda65c2ed63a46fea111d5c5dcbbf8",
+      "bytes": 21568
+    },
+    "devices/corep4x/arduino-docs/battery/sketch.ino.elf": {
+      "sha256": "404e7410c2b8e54b709752c579bd477a3fd14c21a8c90886cd5c8fc5ec8b5372",
+      "bytes": 1184884
+    },
+    "devices/corep4x/arduino-docs/battery/sketch.ino.merged.bin": {
+      "sha256": "c625881e476f7b6c95ab83884a954b14a050e3e5c2eb3c2d19bd87452bf00ea9",
+      "bytes": 16777216
+    },
+    "devices/corep4x/arduino-docs/battery/sketch.ino.partitions.bin": {
+      "sha256": "ace02503447d0f470692e65fa76002f2d77a92dc81cd3813d8aa66718d716da9",
+      "bytes": 3072
+    },
+    "devices/corep4x/arduino-docs/battery/sketch/sketch/sketch.ino": {
+      "sha256": "d8481efc5fb1fd8a86f1b37023ea707886ad38c7874462f7bd59e72803b93af3",
+      "bytes": 3492
+    },
+    "devices/corep4x/arduino-docs/display/firmware.json": {
+      "sha256": "1144d49ee32d0e66cf63b24ea24b840b029654b09c0f5a802c169cd041ceb8dc",
+      "bytes": 4215
+    },
+    "devices/corep4x/arduino-docs/display/sketch.ino.bin": {
+      "sha256": "3caed9695718a81485f083c172302b086cc4e56c76dcb25a39cc9414697e9799",
+      "bytes": 586992
+    },
+    "devices/corep4x/arduino-docs/display/sketch.ino.bootloader.bin": {
+      "sha256": "22c3bbdf150046433ab366629078d448aabda65c2ed63a46fea111d5c5dcbbf8",
+      "bytes": 21568
+    },
+    "devices/corep4x/arduino-docs/display/sketch.ino.elf": {
+      "sha256": "fe6a6b2a7ce36d35738bdd2ca5dc83caff7967910c8494f9bbc81f499722384e",
+      "bytes": 13585156
+    },
+    "devices/corep4x/arduino-docs/display/sketch.ino.merged.bin": {
+      "sha256": "37de37e35da548ad3ba05336cc9b503e42438a436f932c5c30f88feba6657ac9",
+      "bytes": 16777216
+    },
+    "devices/corep4x/arduino-docs/display/sketch.ino.partitions.bin": {
+      "sha256": "ace02503447d0f470692e65fa76002f2d77a92dc81cd3813d8aa66718d716da9",
+      "bytes": 3072
+    },
+    "devices/corep4x/arduino-docs/display/sketch/sketch/sketch.ino": {
+      "sha256": "eb95c58d06822ce347a50fe36f2c83af39aaf03ea20c021f16f56d1e620b8a4b",
+      "bytes": 2163
+    },
+    "devices/corep4x/arduino-docs/multi-touch/firmware.json": {
+      "sha256": "538ad5aed6c5b2a93570b0a1ca06130e1dd2b72f28b89dd3c9f43b40b91cf923",
+      "bytes": 4242
+    },
+    "devices/corep4x/arduino-docs/multi-touch/sketch.ino.bin": {
+      "sha256": "3dd7db92d8d6d3d3342c24acc8b82866993aaa61cd33adc96a5923bbe8b1e3c7",
+      "bytes": 577680
+    },
+    "devices/corep4x/arduino-docs/multi-touch/sketch.ino.bootloader.bin": {
+      "sha256": "22c3bbdf150046433ab366629078d448aabda65c2ed63a46fea111d5c5dcbbf8",
+      "bytes": 21568
+    },
+    "devices/corep4x/arduino-docs/multi-touch/sketch.ino.elf": {
+      "sha256": "19ff165d545407d206bd17d92bb9d294229eaaa82ffe41b2aa3d5554ea29bb66",
+      "bytes": 13587036
+    },
+    "devices/corep4x/arduino-docs/multi-touch/sketch.ino.merged.bin": {
+      "sha256": "bf74435f2baed7f944d3a6f789b76526f1c9dcd01bee5f4b7a23a8c95da3ab77",
+      "bytes": 16777216
+    },
+    "devices/corep4x/arduino-docs/multi-touch/sketch.ino.partitions.bin": {
+      "sha256": "ace02503447d0f470692e65fa76002f2d77a92dc81cd3813d8aa66718d716da9",
+      "bytes": 3072
+    },
+    "devices/corep4x/arduino-docs/multi-touch/sketch/sketch/sketch.ino": {
+      "sha256": "15931bc6eefe59122d499e9548e1d957825f31a3af12b3147de126cc1a2d060e",
+      "bytes": 3893
+    },
+    "devices/corep4x/arduino-docs/rtc/firmware.json": {
+      "sha256": "87e4fcd2b7a18e44ef12ef11fdca973e636be77debae06ce30ef09d26ed22c75",
+      "bytes": 4444
+    },
+    "devices/corep4x/arduino-docs/rtc/sketch.ino.bin": {
+      "sha256": "9239ba1fe1ac7188b0bf4c9c65c8aa7f2e2863266cb7c89f37a1e80a7e4cc0e1",
+      "bytes": 589296
+    },
+    "devices/corep4x/arduino-docs/rtc/sketch.ino.bootloader.bin": {
+      "sha256": "22c3bbdf150046433ab366629078d448aabda65c2ed63a46fea111d5c5dcbbf8",
+      "bytes": 21568
+    },
+    "devices/corep4x/arduino-docs/rtc/sketch.ino.elf": {
+      "sha256": "d4080d0bb808b02ca581c2cb3cbc95fe7ffa1ce2a6202caa57af7b2f4921b48e",
+      "bytes": 1265996
+    },
+    "devices/corep4x/arduino-docs/rtc/sketch.ino.merged.bin": {
+      "sha256": "3315af77d6e88abb64425f5b500273454b485ede61c0a36de8c2678340883666",
+      "bytes": 16777216
+    },
+    "devices/corep4x/arduino-docs/rtc/sketch.ino.partitions.bin": {
+      "sha256": "ace02503447d0f470692e65fa76002f2d77a92dc81cd3813d8aa66718d716da9",
+      "bytes": 3072
+    },
+    "devices/corep4x/arduino-docs/rtc/sketch/sketch/sketch.ino": {
+      "sha256": "ef9c9ca53f5f4de4f8ec24e63e0cc9a831220232cc2c1e5051f16492e8e13f21",
+      "bytes": 2327
+    },
+    "devices/corep4x/arduino-docs/touch/firmware.json": {
+      "sha256": "306b93d01352d8284070f0cb4d7c33c7faf7f71c00e299729a8dd4b3abe8498a",
+      "bytes": 4207
+    },
+    "devices/corep4x/arduino-docs/touch/sketch.ino.bin": {
+      "sha256": "d36d9cf58cde9bd8e4cb3e7f83de5eddcaef7faaa1dafa3baa92ce2667652c2a",
+      "bytes": 576304
+    },
+    "devices/corep4x/arduino-docs/touch/sketch.ino.bootloader.bin": {
+      "sha256": "22c3bbdf150046433ab366629078d448aabda65c2ed63a46fea111d5c5dcbbf8",
+      "bytes": 21568
+    },
+    "devices/corep4x/arduino-docs/touch/sketch.ino.elf": {
+      "sha256": "57231fd8e3d9879224412e99b01aa14971be34c9d77e7a4b29316189d949d7e2",
+      "bytes": 13575320
+    },
+    "devices/corep4x/arduino-docs/touch/sketch.ino.merged.bin": {
+      "sha256": "ed2f533f17c3e44d41d23457c1b55c8479ea77a8c4f75de3f185f21da9e26332",
+      "bytes": 16777216
+    },
+    "devices/corep4x/arduino-docs/touch/sketch.ino.partitions.bin": {
+      "sha256": "ace02503447d0f470692e65fa76002f2d77a92dc81cd3813d8aa66718d716da9",
+      "bytes": 3072
+    },
+    "devices/corep4x/arduino-docs/touch/sketch/sketch/sketch.ino": {
+      "sha256": "2bb95c73f8d2f01b4fbd4fde12d400097a6f84198aed39e9137fd60071b3a2de",
+      "bytes": 2544
+    },
+    "devices/corep4x/esp-idf/user-demo/LICENSE": {
+      "sha256": "2b1a9319c51c3da294d4a8373f56cadcabfcbd1fc7290e12cd8700588fc6077f",
+      "bytes": 1082
+    },
+    "devices/corep4x/esp-idf/user-demo/bootloader.bin": {
+      "sha256": "a6681802def8f03d5884bdba75356e1503d7923a8dc656af7414139595ed0526",
+      "bytes": 25024
+    },
+    "devices/corep4x/esp-idf/user-demo/dependencies.lock": {
+      "sha256": "961340f7cf753d760b7f96b6984ee793a1bc1909e4c515d1907068253fe561d9",
+      "bytes": 9376
+    },
+    "devices/corep4x/esp-idf/user-demo/firmware.json": {
+      "sha256": "296e862395f64ee77c61b1cc9724d79cd6819bfa6749e267df3c8eb1152ea191",
+      "bytes": 4439
+    },
+    "devices/corep4x/esp-idf/user-demo/partition-table.bin": {
+      "sha256": "d630d0773c914d0692d19ba2c2e7d85f70e8c2e6de9a05a82191975cbff370b5",
+      "bytes": 3072
+    },
+    "devices/corep4x/esp-idf/user-demo/partitions.csv": {
+      "sha256": "da1000240f66a59f870d8b4d6993bda66ad1f4f441aadedd67715bf3d2126b07",
+      "bytes": 328
+    },
+    "devices/corep4x/esp-idf/user-demo/sdkconfig.defaults": {
+      "sha256": "a4e0b178341dc4774be3465afe8b5163ef611eda2de93154b6d47d1c7a1baad1",
+      "bytes": 2426
+    },
+    "devices/corep4x/esp-idf/user-demo/storage.bin": {
+      "sha256": "a6481a3538db3cef6618a0aead0ce64a75a0541a00cae05c40dea6afa2e9c3c1",
+      "bytes": 3145728
+    },
+    "devices/corep4x/esp-idf/user-demo/user-demo.app.bin": {
+      "sha256": "6db8f4ef9ad5144dde808cdd4b335017bb1129d81c49244ebf1da24434110ad4",
+      "bytes": 8839776
+    },
+    "devices/corep4x/esp-idf/user-demo/user-demo.merged.bin": {
+      "sha256": "858b1c2194a9be201731c141ce87f4887149affef36b343cbc9761fddb278970",
+      "bytes": 16777216
     }
   },
   "local_files": {
@@ -24194,7 +24656,7 @@
   "arduino_rebuild": {
     "recipe": "build-records/rebuild-2026-11-26.md",
     "validation_summary": "evidence/arduino-path-clean-summary.json",
-    "published_cases": 359,
+    "published_cases": 364,
     "storage": "git-lfs"
   },
   "arduino_docs_index": {

@@ -1,0 +1,122 @@
+{
+  "device_id": "corep4x",
+  "case": "multi-touch",
+  "source": "arduino-docs",
+  "docs_url": "https://docs.m5stack.com/en/arduino/corep4x/touch",
+  "docs_revision": "4b2c32fe47a3783698ae01c066cc55da616e58c3",
+  "sketch_sha256": "15931bc6eefe59122d499e9548e1d957825f31a3af12b3147de126cc1a2d060e",
+  "docs_location": {
+    "path_at_revision": "static/en/arduino/corep4x/touch.md",
+    "section": "Multi Touch",
+    "code_first_line": 119
+  },
+  "sketch_files": {
+    "sketch.ino": {
+      "path": "devices/corep4x/arduino-docs/multi-touch/sketch/sketch/sketch.ino",
+      "sha256": "15931bc6eefe59122d499e9548e1d957825f31a3af12b3147de126cc1a2d060e",
+      "bytes": 3893,
+      "storage": "public"
+    }
+  },
+  "source_type": "inline",
+  "rebuild_recipe": "build-records/rebuild-2026-12-04-corep4x.md",
+  "toolchain": {
+    "fqbn": "m5stack:esp32:m5stack_corep4x:PSRAM=enabled,USBMode=hwcdc,CDCOnBoot=cdc,DebugLevel=info",
+    "arduino_cli": "1.6.0",
+    "board_package": "m5stack:esp32@3.3.10-a",
+    "compiler": "riscv32-esp-elf GCC 14.2.0_20260121",
+    "libraries": {
+      "M5Unified": "0.3.1",
+      "M5GFX": "0.3.1"
+    }
+  },
+  "reproducibility": {
+    "build_sketch_name": "sketch",
+    "source_date_epoch": 1795651200
+  },
+  "files": {
+    "sketch.ino.bin": {
+      "path": "devices/corep4x/arduino-docs/multi-touch/sketch.ino.bin",
+      "sha256": "3dd7db92d8d6d3d3342c24acc8b82866993aaa61cd33adc96a5923bbe8b1e3c7",
+      "bytes": 577680,
+      "storage": "git-lfs"
+    },
+    "sketch.ino.bootloader.bin": {
+      "path": "devices/corep4x/arduino-docs/multi-touch/sketch.ino.bootloader.bin",
+      "sha256": "22c3bbdf150046433ab366629078d448aabda65c2ed63a46fea111d5c5dcbbf8",
+      "bytes": 21568,
+      "storage": "git-lfs"
+    },
+    "sketch.ino.partitions.bin": {
+      "path": "devices/corep4x/arduino-docs/multi-touch/sketch.ino.partitions.bin",
+      "sha256": "ace02503447d0f470692e65fa76002f2d77a92dc81cd3813d8aa66718d716da9",
+      "bytes": 3072,
+      "storage": "git-lfs"
+    },
+    "sketch.ino.merged.bin": {
+      "path": "devices/corep4x/arduino-docs/multi-touch/sketch.ino.merged.bin",
+      "sha256": "bf74435f2baed7f944d3a6f789b76526f1c9dcd01bee5f4b7a23a8c95da3ab77",
+      "bytes": 16777216,
+      "storage": "git-lfs"
+    },
+    "sketch.ino.elf": {
+      "path": "devices/corep4x/arduino-docs/multi-touch/sketch.ino.elf",
+      "sha256": "19ff165d545407d206bd17d92bb9d294229eaaa82ffe41b2aa3d5554ea29bb66",
+      "bytes": 13587036,
+      "storage": "git-lfs"
+    },
+    "boot_app0.bin": {
+      "path": "devices/boot_app0.bin",
+      "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0",
+      "bytes": 8192,
+      "storage": "git-lfs"
+    }
+  },
+  "merged_image": "sketch.ino.merged.bin",
+  "flash_layout": {
+    "merged_offset": "0x0",
+    "segments": {
+      "bootloader": {
+        "file": "sketch.ino.bootloader.bin",
+        "offset": "0x2000"
+      },
+      "partition_table": {
+        "file": "sketch.ino.partitions.bin",
+        "offset": "0x8000"
+      },
+      "boot_app0": {
+        "file": "boot_app0.bin",
+        "offset": "0xe000"
+      },
+      "app": {
+        "file": "sketch.ino.bin",
+        "offset": "0x10000"
+      }
+    }
+  },
+  "original_build": {
+    "firmware_sha256": "bf74435f2baed7f944d3a6f789b76526f1c9dcd01bee5f4b7a23a8c95da3ab77",
+    "verdict": "PASS",
+    "note": "First build used compiler prefix maps and was the tested image."
+  },
+  "validation": {
+    "lane": "virtual-device validation (native esp32sim)",
+    "verdict": "PASS",
+    "board": "m5stack-corep4x",
+    "firmware_sha256": "bf74435f2baed7f944d3a6f789b76526f1c9dcd01bee5f4b7a23a8c95da3ab77",
+    "source_commit": "f0c2b85d2dc958ceda3e5a370b20114732a5e37f",
+    "runtime_sha256": "a33d958ea39c6f2f0e42cbde5f5d59c60c83b25fd276863ee150ee79ee031843",
+    "rom_sha256": "90e723f71fe4701adee7e40bfab6971d8ecf5e356f4d5a81e77743248abc3a97",
+    "framebuffer": {
+      "width": 480,
+      "height": 480,
+      "sha256": "a00e9c1168eaaa2ed7466817f3b967329fa945167053c14f66669879ab6b2cf9"
+    },
+    "run_command": [
+      "tools/corep4x/run.sh",
+      "multi-touch",
+      "$OUT"
+    ],
+    "observed": "Board 31. Contact count 1,2,2,1,0. Drag to (190,250) while (310,260) remains pressed."
+  }
+}

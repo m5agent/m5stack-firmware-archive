@@ -1,0 +1,122 @@
+{
+  "device_id": "corep4x",
+  "case": "display",
+  "source": "arduino-docs",
+  "docs_url": "https://docs.m5stack.com/en/arduino/corep4x/display",
+  "docs_revision": "53828a509afc86805d72f44982351a7bcfa42fd7",
+  "sketch_sha256": "eb95c58d06822ce347a50fe36f2c83af39aaf03ea20c021f16f56d1e620b8a4b",
+  "docs_location": {
+    "path_at_revision": "static/en/arduino/corep4x/display.md",
+    "section": "Example Program",
+    "code_first_line": 19
+  },
+  "sketch_files": {
+    "sketch.ino": {
+      "path": "devices/corep4x/arduino-docs/display/sketch/sketch/sketch.ino",
+      "sha256": "eb95c58d06822ce347a50fe36f2c83af39aaf03ea20c021f16f56d1e620b8a4b",
+      "bytes": 2163,
+      "storage": "public"
+    }
+  },
+  "source_type": "inline",
+  "rebuild_recipe": "build-records/rebuild-2026-12-04-corep4x.md",
+  "toolchain": {
+    "fqbn": "m5stack:esp32:m5stack_corep4x:PSRAM=enabled,USBMode=hwcdc,CDCOnBoot=cdc,DebugLevel=info",
+    "arduino_cli": "1.6.0",
+    "board_package": "m5stack:esp32@3.3.10-a",
+    "compiler": "riscv32-esp-elf GCC 14.2.0_20260121",
+    "libraries": {
+      "M5Unified": "0.3.1",
+      "M5GFX": "0.3.1"
+    }
+  },
+  "reproducibility": {
+    "build_sketch_name": "sketch",
+    "source_date_epoch": 1795651200
+  },
+  "files": {
+    "sketch.ino.bin": {
+      "path": "devices/corep4x/arduino-docs/display/sketch.ino.bin",
+      "sha256": "3caed9695718a81485f083c172302b086cc4e56c76dcb25a39cc9414697e9799",
+      "bytes": 586992,
+      "storage": "git-lfs"
+    },
+    "sketch.ino.bootloader.bin": {
+      "path": "devices/corep4x/arduino-docs/display/sketch.ino.bootloader.bin",
+      "sha256": "22c3bbdf150046433ab366629078d448aabda65c2ed63a46fea111d5c5dcbbf8",
+      "bytes": 21568,
+      "storage": "git-lfs"
+    },
+    "sketch.ino.partitions.bin": {
+      "path": "devices/corep4x/arduino-docs/display/sketch.ino.partitions.bin",
+      "sha256": "ace02503447d0f470692e65fa76002f2d77a92dc81cd3813d8aa66718d716da9",
+      "bytes": 3072,
+      "storage": "git-lfs"
+    },
+    "sketch.ino.merged.bin": {
+      "path": "devices/corep4x/arduino-docs/display/sketch.ino.merged.bin",
+      "sha256": "37de37e35da548ad3ba05336cc9b503e42438a436f932c5c30f88feba6657ac9",
+      "bytes": 16777216,
+      "storage": "git-lfs"
+    },
+    "sketch.ino.elf": {
+      "path": "devices/corep4x/arduino-docs/display/sketch.ino.elf",
+      "sha256": "fe6a6b2a7ce36d35738bdd2ca5dc83caff7967910c8494f9bbc81f499722384e",
+      "bytes": 13585156,
+      "storage": "git-lfs"
+    },
+    "boot_app0.bin": {
+      "path": "devices/boot_app0.bin",
+      "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0",
+      "bytes": 8192,
+      "storage": "git-lfs"
+    }
+  },
+  "merged_image": "sketch.ino.merged.bin",
+  "flash_layout": {
+    "merged_offset": "0x0",
+    "segments": {
+      "bootloader": {
+        "file": "sketch.ino.bootloader.bin",
+        "offset": "0x2000"
+      },
+      "partition_table": {
+        "file": "sketch.ino.partitions.bin",
+        "offset": "0x8000"
+      },
+      "boot_app0": {
+        "file": "boot_app0.bin",
+        "offset": "0xe000"
+      },
+      "app": {
+        "file": "sketch.ino.bin",
+        "offset": "0x10000"
+      }
+    }
+  },
+  "original_build": {
+    "firmware_sha256": "37de37e35da548ad3ba05336cc9b503e42438a436f932c5c30f88feba6657ac9",
+    "verdict": "PASS",
+    "note": "First build used compiler prefix maps and was the tested image."
+  },
+  "validation": {
+    "lane": "virtual-device validation (native esp32sim)",
+    "verdict": "PASS",
+    "board": "m5stack-corep4x",
+    "firmware_sha256": "37de37e35da548ad3ba05336cc9b503e42438a436f932c5c30f88feba6657ac9",
+    "source_commit": "f0c2b85d2dc958ceda3e5a370b20114732a5e37f",
+    "runtime_sha256": "a33d958ea39c6f2f0e42cbde5f5d59c60c83b25fd276863ee150ee79ee031843",
+    "rom_sha256": "90e723f71fe4701adee7e40bfab6971d8ecf5e356f4d5a81e77743248abc3a97",
+    "framebuffer": {
+      "width": 480,
+      "height": 480,
+      "sha256": "2e25f8338d2aa485bb2201146597e1e10db89987796bcb2f31b6e5d44976ee15"
+    },
+    "run_command": [
+      "tools/corep4x/run.sh",
+      "display",
+      "$OUT"
+    ],
+    "observed": "Board 31 and display: 480 x 480. Upright CORE P4X text and six expected color bars."
+  }
+}
