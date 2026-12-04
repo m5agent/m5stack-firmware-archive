@@ -13121,6 +13121,49 @@
         ],
         "observed": "LVGL startup UI, RTC setup and touch dismissal of the USB PHY eFuse dialog. USB PHY eFuse programming and Ethernet MAC initialization failed in the virtual device."
       }
+    },
+    {
+      "device_id": "corep4x",
+      "case": "imu",
+      "source": "arduino-docs",
+      "docs_url": "https://docs.m5stack.com/en/arduino/corep4x/imu",
+      "docs_revision": "53828a509afc86805d72f44982351a7bcfa42fd7",
+      "sketch_sha256": "101f8dec6838d87a9e35a684ef5b6f41c0c1a83b5de6ccaff1752ae4a3175c69",
+      "docs_location": {
+        "path_at_revision": "static/en/arduino/corep4x/imu.md",
+        "section": "Example Program",
+        "code_first_line": 17
+      },
+      "manifest": "devices/corep4x/arduino-docs/imu/firmware.json",
+      "lane": "virtual-device validation (native esp32sim)",
+      "firmware_sha256": "ef9537c479e1dbbf9ecc2a8a3f9f5558753faab54e71b12899e161bf27dda991",
+      "original_build": {
+        "firmware_sha256": "ef9537c479e1dbbf9ecc2a8a3f9f5558753faab54e71b12899e161bf27dda991",
+        "verdict": "PASS",
+        "note": "Same image previously reported IMU enabled: no on esp32sim f0c2b85d. The follow-up runtime detects the IMU.",
+        "verdict_before_runtime_fix": "FAIL"
+      },
+      "verdict": "PASS",
+      "esp32sim": {
+        "lane": "virtual-device validation (native esp32sim)",
+        "verdict": "PASS",
+        "board": "m5stack-corep4x",
+        "firmware_sha256": "ef9537c479e1dbbf9ecc2a8a3f9f5558753faab54e71b12899e161bf27dda991",
+        "source_commit": "156438b25bad59e3af4635acc87a16688f17a5a5",
+        "runtime_sha256": "6a0ff65c4d691867cdbfcc5e88f592f938cfb878703f9d85806ddef873b79323",
+        "rom_sha256": "90e723f71fe4701adee7e40bfab6971d8ecf5e356f4d5a81e77743248abc3a97",
+        "framebuffer": {
+          "width": 480,
+          "height": 480,
+          "sha256": "9e47192eeb18b1566c9c6ee1362d37419ea2273d8df9c9217bfda31f7576f8ba"
+        },
+        "run_command": [
+          "tools/corep4x/run.sh",
+          "imu",
+          "$OUT"
+        ],
+        "observed": "IMU enabled: yes. Board-frame acceleration (0, 0, -1.000) g and gyro (0, 0, 0) dps. Green marker centered on 480 x 480 framebuffer."
+      }
     }
   ],
   "public_files": {
@@ -24081,6 +24124,34 @@
     "devices/corep4x/esp-idf/user-demo/user-demo.merged.bin": {
       "sha256": "858b1c2194a9be201731c141ce87f4887149affef36b343cbc9761fddb278970",
       "bytes": 16777216
+    },
+    "devices/corep4x/arduino-docs/imu/sketch/sketch/sketch.ino": {
+      "sha256": "101f8dec6838d87a9e35a684ef5b6f41c0c1a83b5de6ccaff1752ae4a3175c69",
+      "bytes": 3182
+    },
+    "devices/corep4x/arduino-docs/imu/sketch.ino.bin": {
+      "sha256": "68da0c98eb62022c488ffae2346f3531906e9f84d1d59aaa537bf075302da458",
+      "bytes": 585856
+    },
+    "devices/corep4x/arduino-docs/imu/sketch.ino.bootloader.bin": {
+      "sha256": "22c3bbdf150046433ab366629078d448aabda65c2ed63a46fea111d5c5dcbbf8",
+      "bytes": 21568
+    },
+    "devices/corep4x/arduino-docs/imu/sketch.ino.partitions.bin": {
+      "sha256": "ace02503447d0f470692e65fa76002f2d77a92dc81cd3813d8aa66718d716da9",
+      "bytes": 3072
+    },
+    "devices/corep4x/arduino-docs/imu/sketch.ino.merged.bin": {
+      "sha256": "ef9537c479e1dbbf9ecc2a8a3f9f5558753faab54e71b12899e161bf27dda991",
+      "bytes": 16777216
+    },
+    "devices/corep4x/arduino-docs/imu/sketch.ino.elf": {
+      "sha256": "4cfa9873c6cc4c0fd1e7d5e8542a28d20cf2ba87c77d53ea97709b9f1e9cddc9",
+      "bytes": 1261952
+    },
+    "devices/corep4x/arduino-docs/imu/firmware.json": {
+      "sha256": "d397a3868b588886f6a8f7e8433f8848d1066d6bbaf5e19b71cc6f8023af869f",
+      "bytes": 4308
     }
   },
   "local_files": {
@@ -24656,7 +24727,7 @@
   "arduino_rebuild": {
     "recipe": "build-records/rebuild-2026-11-26.md",
     "validation_summary": "evidence/arduino-path-clean-summary.json",
-    "published_cases": 364,
+    "published_cases": 365,
     "storage": "git-lfs"
   },
   "arduino_docs_index": {

@@ -46,7 +46,7 @@ The flash map uses bootloader at 0x2000, partition table at 0x8000, shared
 boot_app0 at 0xe000, and application at 0x10000. Build metadata and replay
 outcomes are bound to the bytes in each manifest.
 
-For RTC and battery, run `riscv32-esp-elf-objcopy --strip-debug` on a copy of
+For RTC, battery and IMU, run `riscv32-esp-elf-objcopy --strip-debug` on a copy of
 the ELF before archiving it. The debug section contains a compiler working
 directory. Defined symbols matched before and after stripping. The BIN
 files are the original compiler-emitted bytes and were the replay inputs.

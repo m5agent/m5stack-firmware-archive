@@ -143,4 +143,4 @@ Three path-clean rebuilds passed native Device Service virtual-device validation
 
 ## Core P4X
 
-Five Arduino documentation examples passed native virtual-device validation. The ESP-IDF UserDemo reached the startup UI and accepted touch input. USB PHY eFuse programming and Ethernet are outside the validated device behavior. See the [ESP-IDF manifest](devices/corep4x/esp-idf/user-demo/firmware.json) and [rebuild and replay instructions](build-records/rebuild-2026-12-04-corep4x.md).
+Six Arduino documentation examples passed native virtual-device validation, including the stationary IMU replay. The ESP-IDF UserDemo reached the startup UI and accepted touch input. USB PHY eFuse programming and Ethernet are outside the validated device behavior. See the [ESP-IDF manifest](devices/corep4x/esp-idf/user-demo/firmware.json) and [rebuild and replay instructions](build-records/rebuild-2026-12-04-corep4x.md).

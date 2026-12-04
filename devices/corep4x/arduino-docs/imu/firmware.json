@@ -1,0 +1,123 @@
+{
+  "device_id": "corep4x",
+  "case": "imu",
+  "source": "arduino-docs",
+  "docs_url": "https://docs.m5stack.com/en/arduino/corep4x/imu",
+  "docs_revision": "53828a509afc86805d72f44982351a7bcfa42fd7",
+  "sketch_sha256": "101f8dec6838d87a9e35a684ef5b6f41c0c1a83b5de6ccaff1752ae4a3175c69",
+  "docs_location": {
+    "path_at_revision": "static/en/arduino/corep4x/imu.md",
+    "section": "Example Program",
+    "code_first_line": 17
+  },
+  "sketch_files": {
+    "sketch.ino": {
+      "path": "devices/corep4x/arduino-docs/imu/sketch/sketch/sketch.ino",
+      "sha256": "101f8dec6838d87a9e35a684ef5b6f41c0c1a83b5de6ccaff1752ae4a3175c69",
+      "bytes": 3182,
+      "storage": "public"
+    }
+  },
+  "source_type": "inline",
+  "rebuild_recipe": "build-records/rebuild-2026-12-04-corep4x.md",
+  "toolchain": {
+    "fqbn": "m5stack:esp32:m5stack_corep4x:PSRAM=enabled,USBMode=hwcdc,CDCOnBoot=cdc,DebugLevel=info",
+    "arduino_cli": "1.6.0",
+    "board_package": "m5stack:esp32@3.3.10-a",
+    "compiler": "riscv32-esp-elf GCC 14.2.0_20260121",
+    "libraries": {
+      "M5Unified": "0.3.1",
+      "M5GFX": "0.3.1"
+    }
+  },
+  "reproducibility": {
+    "build_sketch_name": "sketch",
+    "source_date_epoch": 1795651200
+  },
+  "files": {
+    "sketch.ino.bin": {
+      "path": "devices/corep4x/arduino-docs/imu/sketch.ino.bin",
+      "sha256": "68da0c98eb62022c488ffae2346f3531906e9f84d1d59aaa537bf075302da458",
+      "bytes": 585856,
+      "storage": "git-lfs"
+    },
+    "sketch.ino.bootloader.bin": {
+      "path": "devices/corep4x/arduino-docs/imu/sketch.ino.bootloader.bin",
+      "sha256": "22c3bbdf150046433ab366629078d448aabda65c2ed63a46fea111d5c5dcbbf8",
+      "bytes": 21568,
+      "storage": "git-lfs"
+    },
+    "sketch.ino.partitions.bin": {
+      "path": "devices/corep4x/arduino-docs/imu/sketch.ino.partitions.bin",
+      "sha256": "ace02503447d0f470692e65fa76002f2d77a92dc81cd3813d8aa66718d716da9",
+      "bytes": 3072,
+      "storage": "git-lfs"
+    },
+    "sketch.ino.merged.bin": {
+      "path": "devices/corep4x/arduino-docs/imu/sketch.ino.merged.bin",
+      "sha256": "ef9537c479e1dbbf9ecc2a8a3f9f5558753faab54e71b12899e161bf27dda991",
+      "bytes": 16777216,
+      "storage": "git-lfs"
+    },
+    "sketch.ino.elf": {
+      "path": "devices/corep4x/arduino-docs/imu/sketch.ino.elf",
+      "sha256": "4cfa9873c6cc4c0fd1e7d5e8542a28d20cf2ba87c77d53ea97709b9f1e9cddc9",
+      "bytes": 1261952,
+      "storage": "git-lfs"
+    },
+    "boot_app0.bin": {
+      "path": "devices/boot_app0.bin",
+      "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0",
+      "bytes": 8192,
+      "storage": "git-lfs"
+    }
+  },
+  "merged_image": "sketch.ino.merged.bin",
+  "flash_layout": {
+    "merged_offset": "0x0",
+    "segments": {
+      "bootloader": {
+        "file": "sketch.ino.bootloader.bin",
+        "offset": "0x2000"
+      },
+      "partition_table": {
+        "file": "sketch.ino.partitions.bin",
+        "offset": "0x8000"
+      },
+      "boot_app0": {
+        "file": "boot_app0.bin",
+        "offset": "0xe000"
+      },
+      "app": {
+        "file": "sketch.ino.bin",
+        "offset": "0x10000"
+      }
+    }
+  },
+  "original_build": {
+    "firmware_sha256": "ef9537c479e1dbbf9ecc2a8a3f9f5558753faab54e71b12899e161bf27dda991",
+    "verdict": "PASS",
+    "note": "Same image previously reported IMU enabled: no on esp32sim f0c2b85d. The follow-up runtime detects the IMU.",
+    "verdict_before_runtime_fix": "FAIL"
+  },
+  "validation": {
+    "lane": "virtual-device validation (native esp32sim)",
+    "verdict": "PASS",
+    "board": "m5stack-corep4x",
+    "firmware_sha256": "ef9537c479e1dbbf9ecc2a8a3f9f5558753faab54e71b12899e161bf27dda991",
+    "source_commit": "156438b25bad59e3af4635acc87a16688f17a5a5",
+    "runtime_sha256": "6a0ff65c4d691867cdbfcc5e88f592f938cfb878703f9d85806ddef873b79323",
+    "rom_sha256": "90e723f71fe4701adee7e40bfab6971d8ecf5e356f4d5a81e77743248abc3a97",
+    "framebuffer": {
+      "width": 480,
+      "height": 480,
+      "sha256": "9e47192eeb18b1566c9c6ee1362d37419ea2273d8df9c9217bfda31f7576f8ba"
+    },
+    "run_command": [
+      "tools/corep4x/run.sh",
+      "imu",
+      "$OUT"
+    ],
+    "observed": "IMU enabled: yes. Board-frame acceleration (0, 0, -1.000) g and gyro (0, 0, 0) dps. Green marker centered on 480 x 480 framebuffer."
+  }
+}
