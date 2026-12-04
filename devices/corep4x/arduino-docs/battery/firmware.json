@@ -1,0 +1,135 @@
+{
+  "device_id": "corep4x",
+  "case": "battery",
+  "source": "arduino-docs",
+  "docs_url": "https://docs.m5stack.com/en/arduino/corep4x/battery",
+  "docs_revision": "53828a509afc86805d72f44982351a7bcfa42fd7",
+  "sketch_sha256": "d8481efc5fb1fd8a86f1b37023ea707886ad38c7874462f7bd59e72803b93af3",
+  "docs_location": {
+    "path_at_revision": "static/en/arduino/corep4x/battery.md",
+    "section": "Battery Status",
+    "code_first_line": 17
+  },
+  "sketch_files": {
+    "sketch.ino": {
+      "path": "devices/corep4x/arduino-docs/battery/sketch/sketch/sketch.ino",
+      "sha256": "d8481efc5fb1fd8a86f1b37023ea707886ad38c7874462f7bd59e72803b93af3",
+      "bytes": 3492,
+      "storage": "public"
+    }
+  },
+  "source_type": "inline",
+  "rebuild_recipe": "build-records/rebuild-2026-12-04-corep4x.md",
+  "toolchain": {
+    "fqbn": "m5stack:esp32:m5stack_corep4x:PSRAM=enabled,USBMode=hwcdc,CDCOnBoot=cdc,DebugLevel=info",
+    "arduino_cli": "1.6.0",
+    "board_package": "m5stack:esp32@3.3.10-a",
+    "compiler": "riscv32-esp-elf GCC 14.2.0_20260121",
+    "libraries": {
+      "M5Unified": "0.3.1",
+      "M5GFX": "0.3.1"
+    }
+  },
+  "reproducibility": {
+    "build_sketch_name": "sketch",
+    "source_date_epoch": 1795651200,
+    "strip_elf_debug": true
+  },
+  "files": {
+    "sketch.ino.bin": {
+      "path": "devices/corep4x/arduino-docs/battery/sketch.ino.bin",
+      "sha256": "48e07e4aea68f6e9b897355b9c36672cc254b696465b07b0b92fab6848571090",
+      "bytes": 575728,
+      "storage": "git-lfs"
+    },
+    "sketch.ino.bootloader.bin": {
+      "path": "devices/corep4x/arduino-docs/battery/sketch.ino.bootloader.bin",
+      "sha256": "22c3bbdf150046433ab366629078d448aabda65c2ed63a46fea111d5c5dcbbf8",
+      "bytes": 21568,
+      "storage": "git-lfs"
+    },
+    "sketch.ino.partitions.bin": {
+      "path": "devices/corep4x/arduino-docs/battery/sketch.ino.partitions.bin",
+      "sha256": "ace02503447d0f470692e65fa76002f2d77a92dc81cd3813d8aa66718d716da9",
+      "bytes": 3072,
+      "storage": "git-lfs"
+    },
+    "sketch.ino.merged.bin": {
+      "path": "devices/corep4x/arduino-docs/battery/sketch.ino.merged.bin",
+      "sha256": "c625881e476f7b6c95ab83884a954b14a050e3e5c2eb3c2d19bd87452bf00ea9",
+      "bytes": 16777216,
+      "storage": "git-lfs"
+    },
+    "sketch.ino.elf": {
+      "path": "devices/corep4x/arduino-docs/battery/sketch.ino.elf",
+      "sha256": "404e7410c2b8e54b709752c579bd477a3fd14c21a8c90886cd5c8fc5ec8b5372",
+      "bytes": 1184884,
+      "storage": "git-lfs"
+    },
+    "boot_app0.bin": {
+      "path": "devices/boot_app0.bin",
+      "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0",
+      "bytes": 8192,
+      "storage": "git-lfs"
+    }
+  },
+  "merged_image": "sketch.ino.merged.bin",
+  "flash_layout": {
+    "merged_offset": "0x0",
+    "segments": {
+      "bootloader": {
+        "file": "sketch.ino.bootloader.bin",
+        "offset": "0x2000"
+      },
+      "partition_table": {
+        "file": "sketch.ino.partitions.bin",
+        "offset": "0x8000"
+      },
+      "boot_app0": {
+        "file": "boot_app0.bin",
+        "offset": "0xe000"
+      },
+      "app": {
+        "file": "sketch.ino.bin",
+        "offset": "0x10000"
+      }
+    }
+  },
+  "original_build": {
+    "firmware_sha256": "c625881e476f7b6c95ab83884a954b14a050e3e5c2eb3c2d19bd87452bf00ea9",
+    "verdict": "PASS",
+    "note": "First build used compiler prefix maps and was the tested image."
+  },
+  "validation": {
+    "lane": "virtual-device validation (native esp32sim)",
+    "verdict": "PASS",
+    "board": "m5stack-corep4x",
+    "firmware_sha256": "c625881e476f7b6c95ab83884a954b14a050e3e5c2eb3c2d19bd87452bf00ea9",
+    "source_commit": "f0c2b85d2dc958ceda3e5a370b20114732a5e37f",
+    "runtime_sha256": "a33d958ea39c6f2f0e42cbde5f5d59c60c83b25fd276863ee150ee79ee031843",
+    "rom_sha256": "90e723f71fe4701adee7e40bfab6971d8ecf5e356f4d5a81e77743248abc3a97",
+    "framebuffer": {
+      "width": 480,
+      "height": 480,
+      "sha256": "fbfca42886dd37201e8a003569d709f7bfaf04f4871c4dd8814068ce705a7eed"
+    },
+    "run_command": [
+      "$ESP32SIM_P4",
+      "--board",
+      "m5stack-corep4x",
+      "--boot",
+      "rom",
+      "--rom",
+      "$ESP32SIM_ROM_DIR/esp32p4_rev300_rom.elf",
+      "--flash-image",
+      "$FIRMWARE",
+      "--max-seconds",
+      "6",
+      "--console",
+      "both",
+      "--tft-png",
+      "$OUT/frame.png"
+    ],
+    "observed": "Board 31. Guest reports the virtual fixture as 3900 mV and 75%, with a matching status screen."
+  }
+}

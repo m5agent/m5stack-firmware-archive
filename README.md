@@ -127,7 +127,7 @@ QEMU-WASM Unit 证据见[候选配置摘要](evidence/cores3/accessory-qemu-wasm
 
 ## English
 
-The [index](index.json) links 359 Arduino firmware sets and 13 compile failures to their documentation. It also has the recorded locations and replay outcomes for cases whose verdict changed and whose rebuilt images were withheld. Each firmware set includes exact hashes, flash layouts and validation inputs. The [matrix recipe](build-records/rebuild-2026-11-27-matrix.md) describes the additional board builds. The pinned esp32sim replay passed 15 CoreS3 and 11 Cardputer-Adv Arduino cases. UIFlow2 v2.5.3 passed boot, USB CDC REPL and framebuffer checks. Two CoreS3 Unit cases passed on QEMU-WASM candidate profiles. All results are virtual-device validation. Hardware validation was NOT RUN.
+The [index](index.json) links 364 Arduino firmware sets and 13 compile failures to their documentation. It also has the recorded locations and replay outcomes for cases whose verdict changed and whose rebuilt images were withheld. Each firmware set includes exact hashes, flash layouts and validation inputs. The [matrix recipe](build-records/rebuild-2026-11-27-matrix.md) describes the additional board builds. The pinned esp32sim replay passed 15 CoreS3 and 11 Cardputer-Adv Arduino cases. UIFlow2 v2.5.3 passed boot, USB CDC REPL and framebuffer checks. Two CoreS3 Unit cases passed on QEMU-WASM candidate profiles. All results are virtual-device validation. Hardware validation was NOT RUN.
 
 The public LFS checkout contains the rebuilt BIN and ELF files. The original hashes and validation remain in each case manifest. See the [rebuild recipe](build-records/rebuild-2026-11-26.md) and [virtual-device validation summary](evidence/arduino-path-clean-summary.json) for reproduction, path scan results, and the original versus rebuilt capture comparison. The UIFlow2 fetch tool verifies the official image from M5Burner.
 
@@ -140,3 +140,7 @@ Three path-clean rebuilds passed native Device Service virtual-device validation
 | [display](devices/cardputer/arduino-docs/display/firmware.json) | [Arduino docs](https://docs.m5stack.com/en/arduino/m5cardputer/display) | `bace5348fc88939903b37b2327a7b0bf539d4788e720646a000503dad910e8a5` |
 | [keyboard](devices/cardputer/arduino-docs/keyboard/firmware.json) | [Arduino docs](https://docs.m5stack.com/en/arduino/m5cardputer/keyboard) | `0744303cf5e6ee282f8864e1560b1667abc938f4616d08a5c8e224bda17148ed` |
 | [sdcard](devices/cardputer/arduino-docs/sdcard/firmware.json) | [Arduino docs](https://docs.m5stack.com/en/arduino/m5cardputer/sdcard) | `3cc2ad3fb85130e82f0f759f688b2c7aadd2a64e1c189eef556006d32c41b63e` |
+
+## Core P4X
+
+Six Arduino documentation examples passed native virtual-device validation, including the stationary IMU replay. The ESP-IDF UserDemo reached the startup UI and accepted touch input. USB PHY eFuse programming and Ethernet are outside the validated device behavior. See the [ESP-IDF manifest](devices/corep4x/esp-idf/user-demo/firmware.json) and [rebuild and replay instructions](build-records/rebuild-2026-12-04-corep4x.md).
