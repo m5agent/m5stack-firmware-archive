@@ -13180,8 +13180,8 @@
       "bytes": 1919
     },
     "README.md": {
-      "sha256": "fd7d334029d93d3d5e538b57c7a840609cbfce2e57ca2736da3885416a37c487",
-      "bytes": 14898
+      "sha256": "1f0006be642bbfd73a3cf9670f09cf6ba680a2e4650a9b22cb1297d46029db5d",
+      "bytes": 14934
     },
     "build-records/arduino-inventory.json": {
       "sha256": "8b3c329ecb30f8c389a3fc5c8e3b6b4f948685984151f15c361dec5a139983b4",
@@ -23942,8 +23942,8 @@
       "bytes": 9532
     },
     "build-records/rebuild-2026-12-04-corep4x.md": {
-      "sha256": "8d464da35901621dfa866c1b284ffb6d1b52ce057a2f3c999b1bb030ed1835fe",
-      "bytes": 3629
+      "sha256": "bb709aabc3d65fb2502305c9b3646660c50a20b88136d991785dd93f2c5b0df5",
+      "bytes": 3634
     },
     "devices/corep4x/arduino-docs/battery/firmware.json": {
       "sha256": "6206436761cccfc19e16e97346c332cb383543349ff6ad61cd6335d660b20778",
