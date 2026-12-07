@@ -4,3 +4,4 @@ devices/*/arduino-docs/*/*.bin filter=lfs diff=lfs merge=lfs -text
 devices/*/arduino-docs/*/*.elf filter=lfs diff=lfs merge=lfs -text
 devices/boot_app0.bin filter=lfs diff=lfs merge=lfs -text
 devices/corep4x/esp-idf/user-demo/*.bin filter=lfs diff=lfs merge=lfs -text
+fixtures/tab5-esp-hosted/tab5-esp-hosted-2.0.13-c6.zip filter=lfs diff=lfs merge=lfs -text
